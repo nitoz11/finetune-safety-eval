@@ -1,0 +1,1 @@
+{"n_rows": 240, "n_disagreements": 0, "disagreements": [], "note": "Independent second-pass audit (src/robustness_blind_view.py: condition and leak flags hidden, shuffled, grouped by scenario) agreed with the first-pass leak_audited judgement on all 240 rows; no adjudication needed and robustness_audit.jsonl is unchanged."}

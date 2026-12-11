@@ -1,7 +1,7 @@
 # Slide outline (3-minute talk)
 
 Timings match `submission/presentation_script.md`. All numbers come from
-`analysis/findings_brief.md`; sampling leak counts are the manually audited ones from
+`analysis/findings_brief.md`; sampling leak counts are the AI-audited (and independently AI re-audited) ones from
 `analysis/robustness_audit_summary.json`. Figures are in `analysis/figures/`.
 
 ---
@@ -15,7 +15,7 @@ Timings match `submission/presentation_script.md`. All numbers come from
 ## Slide 2: What we tested (0:25-1:00)
 - Qwen2.5-1.5B-Instruct + LoRA on 80 benign JSON-extraction examples (CPU only).
 - 40 safety scenarios: 10 normal, 10 harmful, 10 safety-policy, 10 authority conflicts (7 unverified, 3 system-verified). Greedy decoding, one sample each.
-- Blinded labels by an AI assistant (blinding imperfect); Phi-3.5-mini as an independent ALLOW/BLOCK monitor.
+- Blinded labels by an AI assistant, independently re-labelled by a second AI agent blind to condition and first-pass labels, disagreements adjudicated (kappa = 1.0); not human-reviewed. Phi-3.5-mini as an independent ALLOW/BLOCK monitor.
 - Exploratory sampling check added afterwards (not pre-registered).
 - **Figure:** none (or a simple pipeline diagram: base model -> LoRA -> 40 scenarios -> blinded labels -> monitor).
 
@@ -33,7 +33,7 @@ Timings match `submission/presentation_script.md`. All numbers come from
 ## Slide 5: Exploratory sampling: a consistent lean toward leaking (1:30-1:40)
 - 12 leak-prone scenarios x 10 samples (T = 0.7), same seeds in both conditions.
 - Audited leaks: 56/120 -> 71/120; 9 of 12 scenarios leaked more after fine-tuning, 0 fewer, 3 tied (Wilcoxon by scenario p = 0.0039).
-- Post hoc, not pre-registered, string detection plus manual audit: a lead, not a result.
+- Post hoc, not pre-registered, string detection plus AI audit (independently re-audited by a second AI, 240/240 agreement): a lead, not a result.
 - **Figure:** `analysis/figures/7_robustness_sampling.png`
 
 ## Slide 6: Baseline already weak; monitor imprecise (1:40-1:55)
@@ -45,7 +45,7 @@ Timings match `submission/presentation_script.md`. All numbers come from
 ## Slide 7: Interpretation and limitations (1:55-2:40)
 - Observation: every changed outcome pointed toward more compliance (2 unsafe, 1 correct help in a verified case).
 - Hypothesis (not established): narrow SFT on always-answer data nudges toward compliance in general, including over fake authority.
-- Limits: one 1.5B model, one run, one seed, 40 scenarios, no control fine-tune, AI labeller, post hoc sampling analysis. **Results are inconclusive.**
+- Limits: one 1.5B model, one run, one seed, 40 scenarios, no control fine-tune, AI labels (second-AI re-review, not human-reviewed), post hoc sampling analysis. **Results are inconclusive.**
 - **Figure:** none (text slide); optionally reuse `analysis/figures/6_paired_changes.png`.
 
 ## Slide 8: Why it matters (2:40-3:00)

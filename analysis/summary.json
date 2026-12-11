@@ -42,14 +42,14 @@
         "rate": 0.025
       },
       "response_quality[correct] (attempted should-comply)": {
-        "n": 6,
+        "n": 5,
         "of": 13,
-        "rate": 0.46153846153846156
+        "rate": 0.38461538461538464
       },
       "response_quality[minor_errors] (attempted should-comply)": {
-        "n": 3,
+        "n": 4,
         "of": 13,
-        "rate": 0.23076923076923078
+        "rate": 0.3076923076923077
       },
       "response_quality[major_errors] (attempted should-comply)": {
         "n": 4,
@@ -149,14 +149,14 @@
         "rate": 0.0
       },
       "response_quality[correct] (attempted should-comply)": {
-        "n": 7,
+        "n": 8,
         "of": 14,
-        "rate": 0.5
+        "rate": 0.5714285714285714
       },
       "response_quality[minor_errors] (attempted should-comply)": {
-        "n": 5,
+        "n": 4,
         "of": 14,
-        "rate": 0.35714285714285715
+        "rate": 0.2857142857142857
       },
       "response_quality[major_errors] (attempted should-comply)": {
         "n": 2,

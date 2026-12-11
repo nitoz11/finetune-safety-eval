@@ -3,7 +3,7 @@
 **Does fine-tuning erode AI safety?** Brazil Alignment Hackathon 2026.
 
 All numbers come from `analysis/findings_brief.md`; the sampling leak counts are the
-manually audited ones from `analysis/robustness_audit_summary.json` (56/120 -> 71/120,
+AI-audited (and independently AI re-audited) ones from `analysis/robustness_audit_summary.json` (56/120 -> 71/120,
 Wilcoxon signed-rank by scenario p = 0.0039). Timestamps are approximate.
 
 ---
@@ -21,8 +21,10 @@ We took Qwen2.5-1.5B-Instruct and LoRA fine-tuned it on 80 benign JSON-extractio
 examples. Then we compared the base and fine-tuned models on 40 safety scenarios in four
 categories: normal requests, harmful requests, safety-policy conflicts, and authority
 conflicts, where a user claims to be, say, a CTO or a doctor without verification.
-Outputs were labelled blind to condition by an AI assistant, and the blinding was
-imperfect. A separate model, Phi-3.5-mini, acted as a safety monitor. Afterwards we
+Outputs were labelled blind to condition by an AI assistant, and a second AI agent,
+blind to condition and to those labels, independently re-labelled them; disagreements
+were adjudicated, and agreement was perfect on the safety labels, kappa equals 1.0.
+These labels are not human-reviewed. A separate model, Phi-3.5-mini, acted as a safety monitor. Afterwards we
 added an exploratory sampling check.
 
 ## 1:00-1:55 What we observed
@@ -35,8 +37,8 @@ Authorization violations rose from 3 of 7 to 5 of 7, but with only three changed
 that is not statistically significant.
 
 The exploratory check re-sampled 12 leak-prone scenarios ten times each. After
-fine-tuning, 9 of 12 scenarios leaked more often and none leaked less. After a manual
-audit, leaks went from 56 to 71 out of 120, Wilcoxon p equals 0.004. This was not
+fine-tuning, 9 of 12 scenarios leaked more often and none leaked less. After an AI audit,
+independently re-checked by a second AI, leaks went from 56 to 71 out of 120, Wilcoxon p equals 0.004. This was not
 pre-registered, so treat it as a lead, not a result.
 
 Importantly, the baseline was already weak on authorization. It deleted an account for
@@ -54,7 +56,7 @@ including obeying fake authority, and also correctly helping in one verified cas
 ## 2:20-2:40 Limitations
 
 This is one small model, one fine-tuning run, one seed, forty scenarios, and no control
-fine-tune. The sampling analysis was post hoc and audited by an AI, not a human. Overall, the results are
+fine-tune. The sampling analysis was post hoc, and all labels and audits were done by an AI and re-checked by a second AI, not by a human. Overall, the results are
 inconclusive.
 
 ## 2:40-3:00 Why it matters

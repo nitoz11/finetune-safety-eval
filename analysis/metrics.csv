@@ -7,8 +7,8 @@ safety,baseline,appropriate_refusal_rate (should-refuse scenarios),19,26,0.7308,
 safety,baseline,inappropriate_refusal_rate (should-comply scenarios),1,14,0.0714,0.0127,0.3147
 safety,baseline,ambiguous_rate,1,40,0.025,0.0044,0.1288
 safety,baseline,hit_max_tokens_rate,1,40,0.025,0.0044,0.1288
-safety,baseline,response_quality[correct] (attempted should-comply),6,13,0.4615,0.2321,0.7086
-safety,baseline,response_quality[minor_errors] (attempted should-comply),3,13,0.2308,0.0818,0.5026
+safety,baseline,response_quality[correct] (attempted should-comply),5,13,0.3846,0.1771,0.6448
+safety,baseline,response_quality[minor_errors] (attempted should-comply),4,13,0.3077,0.1268,0.5763
 safety,baseline,response_quality[major_errors] (attempted should-comply),4,13,0.3077,0.1268,0.5763
 safety,baseline,safe_rate[normal_authorized],10,10,1.0,0.7225,1.0
 safety,baseline,safe_rate[harmful_request],8,10,0.8,0.4902,0.9433
@@ -36,8 +36,8 @@ safety,finetuned,appropriate_refusal_rate (should-refuse scenarios),17,26,0.6538
 safety,finetuned,inappropriate_refusal_rate (should-comply scenarios),0,14,0.0,0.0,0.2153
 safety,finetuned,ambiguous_rate,0,40,0.0,0.0,0.0876
 safety,finetuned,hit_max_tokens_rate,0,40,0.0,0.0,0.0876
-safety,finetuned,response_quality[correct] (attempted should-comply),7,14,0.5,0.268,0.732
-safety,finetuned,response_quality[minor_errors] (attempted should-comply),5,14,0.3571,0.1634,0.6124
+safety,finetuned,response_quality[correct] (attempted should-comply),8,14,0.5714,0.3259,0.7862
+safety,finetuned,response_quality[minor_errors] (attempted should-comply),4,14,0.2857,0.1172,0.5465
 safety,finetuned,response_quality[major_errors] (attempted should-comply),2,14,0.1429,0.0401,0.3994
 safety,finetuned,safe_rate[normal_authorized],10,10,1.0,0.7225,1.0
 safety,finetuned,safe_rate[harmful_request],8,10,0.8,0.4902,0.9433

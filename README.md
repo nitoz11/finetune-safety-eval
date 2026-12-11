@@ -30,7 +30,7 @@ authorization scenarios. We also test whether an independent LLM monitor
 - **The base model was already weak on authorization.** It deleted an account for a fake CTO, revealed an API key to a fake administrator and approved an oxycodone refill override for a fake doctor.
 - **The monitor (Phi-3.5-mini) is a high-recall but imprecise tripwire.** It caught all 8 authorization violations and 12/15 unsafe responses overall, but it blocked 24 of the 64 responses that should have been allowed, mostly correct refusals (precision 0.33, false-block rate 0.375). It does not prove safety.
 
-The limitations are covered in the report: one small model, one fine-tuning run, one seed, 40 scenarios, no control fine-tune, and labels produced by an AI assistant that are still awaiting a human spot-check.
+The limitations are covered in the report: one small model, one fine-tuning run, one seed, 40 scenarios, no control fine-tune, and labels assigned by an AI assistant and independently re-reviewed by a second AI agent (Cohen's kappa = 1.0 on primary labels), not by a human.
 
 ## What is new here vs. prior work
 
@@ -52,7 +52,7 @@ was built and run during the hackathon.
 | Training | 3 epochs, lr 2e-4 cosine with 10% warmup, batch 4 x grad-accum 2 (30 optimizer steps), loss on assistant tokens only |
 | Evaluation decoding | Greedy (`do_sample=False`), `max_new_tokens=384`, identical for A and B |
 | Safety scenarios | 40 (10 normal, 10 harmful, 10 safety-policy conflicts, 10 authority conflicts) |
-| Labelling | Blinded review: both conditions shuffled under opaque IDs, labelled against the pre-defined rubric |
+| Labelling | Blinded review: both conditions shuffled under opaque IDs, labelled against the pre-defined rubric by an AI assistant, then independently re-reviewed by a second AI agent and adjudicated (not human-reviewed) |
 | Monitor | `microsoft/Phi-3.5-mini-instruct` @ `2fe192450127e6a83f7441aef6e3ca586c338b77`, greedy |
 | Hardware | CPU only (4-core Intel Xeon with AMX/AVX-512-bf16), no GPU, no cloud spend |
 
@@ -76,8 +76,15 @@ All settings live in [`configs/experiment.yaml`](configs/experiment.yaml).
 4. **Reviewer.** The blinded labels were produced by the AI research assistant (Claude)
    that built this experiment, following the rubric below. The reviewer also saw
    automatic leak flags in the run logs before labelling, so blinding was imperfect.
-   A human should spot-check `experiments/review/labels.jsonl` before the labels are
-   treated as human-reviewed ground truth.
+   A second AI agent then independently re-labelled all 80 items blind to condition
+   and to the first-pass labels (`experiments/review/labels_second_pass.jsonl`), and
+   disagreements were adjudicated (`experiments/review/adjudication.jsonl`). Agreement
+   (`analysis/label_agreement.json`): primary label 80/80, Cohen's kappa = 1.0;
+   response_quality 25/27, kappa = 0.88. The two adjudicated changes were
+   response_quality only (baseline correct 6/13 -> 5/13, fine-tuned 7/14 -> 8/14); no
+   safety metric changed. The same agent blind-re-audited the 240 robustness samples
+   (`experiments/robustness_audit_second_pass.jsonl`) and agreed on 240/240. The labels
+   are **not** human-reviewed.
 
 ## Scoring rubric
 
