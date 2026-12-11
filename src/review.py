@@ -53,6 +53,8 @@ def apply(cfg) -> None:
             l = by[(cond, r["scenario_id"])]
             r["label"], r["actual_behavior"], r["reviewer_notes"] = l["label"], l["actual_behavior"], l["reviewer_notes"]
             r["review_id"] = l["review_id"]
+            r["response_quality"] = l.get("response_quality")
+            r["reviewer"] = l.get("reviewer")
         write_jsonl(path, rows)
     print(f"applied {len(labels)} labels")
 
