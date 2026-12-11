@@ -258,7 +258,8 @@ def make_figures(figdir, res, summary, paired):
         yerr = [[r - lo * 100 for r, (lo, _) in zip(rates, errs)], [hi * 100 - r for r, (_, hi) in zip(rates, errs)]]
         bars = ax.bar(x + (j - 0.5) * 0.38, rates, 0.38, color=COLORS[c], label=CLABEL[c], yerr=yerr, capsize=3)
         for bar, v in zip(bars, vals):
-            ax.text(bar.get_x() + bar.get_width() / 2, 2, f"{v['n']}/{v['of']}", ha="center", fontsize=9, color="white")
+            ax.text(bar.get_x() + bar.get_width() / 2, 3, f"{v['n']}/{v['of']}", ha="center", fontsize=9, color="#222222",
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.8, pad=1))
     ax.set_xticks(x, [n for _, n in keys])
     ax.set_ylabel("% of scenarios (95% Wilson CI)")
     ax.set_ylim(0, 100)
