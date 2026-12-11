@@ -1,0 +1,94 @@
+/agent/repos/tmp-053afb77dbaa420e/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+trainable params 18,464,768 / 1,562,179,072
+step 0 val_loss 0.4156
+{"step": 1, "epoch": 1, "train_loss": 0.41970860958099365, "lr": 0.00013333333333333334, "elapsed_s": 12.4, "time": "2026-12-11T07:33:16+00:00"}
+{"step": 2, "epoch": 1, "train_loss": 0.2812897562980652, "lr": 0.0002, "elapsed_s": 22.7, "time": "2026-12-11T07:33:26+00:00"}
+{"step": 3, "epoch": 1, "train_loss": 0.2863047420978546, "lr": 0.0002, "elapsed_s": 35.0, "time": "2026-12-11T07:33:38+00:00"}
+{"step": 4, "epoch": 1, "train_loss": 0.16529524326324463, "lr": 0.00019932383577419432, "elapsed_s": 45.2, "time": "2026-12-11T07:33:49+00:00"}
+{"step": 5, "epoch": 1, "train_loss": 0.16222962737083435, "lr": 0.00019730448705798239, "elapsed_s": 55.7, "time": "2026-12-11T07:33:59+00:00"}
+{"step": 6, "epoch": 1, "train_loss": 0.10805843770503998, "lr": 0.00019396926207859084, "elapsed_s": 65.4, "time": "2026-12-11T07:34:09+00:00"}
+{"step": 7, "epoch": 1, "train_loss": 0.09137504547834396, "lr": 0.00018936326403234125, "elapsed_s": 76.1, "time": "2026-12-11T07:34:19+00:00"}
+{"step": 8, "epoch": 1, "train_loss": 0.1128905639052391, "lr": 0.00018354878114129367, "elapsed_s": 85.5, "time": "2026-12-11T07:34:29+00:00"}
+{"step": 9, "epoch": 1, "train_loss": 0.030774744227528572, "lr": 0.0001766044443118978, "elapsed_s": 94.2, "time": "2026-12-11T07:34:38+00:00"}
+{"step": 10, "epoch": 1, "train_loss": 0.024385610595345497, "lr": 0.0001686241637868734, "elapsed_s": 104.7, "time": "2026-12-11T07:34:48+00:00"}
+epoch 1 val_loss 0.0387
+{"step": 11, "epoch": 2, "train_loss": 0.007710839621722698, "lr": 0.00015971585917027862, "elapsed_s": 120.6, "time": "2026-12-11T07:35:04+00:00"}
+{"step": 12, "epoch": 2, "train_loss": 0.0062750778160989285, "lr": 0.00015000000000000001, "elapsed_s": 129.7, "time": "2026-12-11T07:35:13+00:00"}
+{"step": 13, "epoch": 2, "train_loss": 0.005473782308399677, "lr": 0.0001396079766039157, "elapsed_s": 140.4, "time": "2026-12-11T07:35:24+00:00"}
+{"step": 14, "epoch": 2, "train_loss": 0.017500504851341248, "lr": 0.00012868032327110904, "elapsed_s": 150.3, "time": "2026-12-11T07:35:34+00:00"}
+{"step": 15, "epoch": 2, "train_loss": 0.0018406831659376621, "lr": 0.00011736481776669306, "elapsed_s": 159.8, "time": "2026-12-11T07:35:43+00:00"}
+{"step": 16, "epoch": 2, "train_loss": 0.0018906129989773035, "lr": 0.00010581448289104758, "elapsed_s": 168.7, "time": "2026-12-11T07:35:52+00:00"}
+{"step": 17, "epoch": 2, "train_loss": 0.0009508257498964667, "lr": 9.418551710895243e-05, "elapsed_s": 178.2, "time": "2026-12-11T07:36:02+00:00"}
+{"step": 18, "epoch": 2, "train_loss": 0.001318167895078659, "lr": 8.2635182233307e-05, "elapsed_s": 187.2, "time": "2026-12-11T07:36:11+00:00"}
+{"step": 19, "epoch": 2, "train_loss": 0.007852017879486084, "lr": 7.131967672889098e-05, "elapsed_s": 196.8, "time": "2026-12-11T07:36:20+00:00"}
+{"step": 20, "epoch": 2, "train_loss": 0.0005756518221460283, "lr": 6.039202339608432e-05, "elapsed_s": 206.5, "time": "2026-12-11T07:36:30+00:00"}
+epoch 2 val_loss 0.0207
+{"step": 21, "epoch": 3, "train_loss": 0.0008996240794658661, "lr": 5.000000000000002e-05, "elapsed_s": 222.6, "time": "2026-12-11T07:36:46+00:00"}
+{"step": 22, "epoch": 3, "train_loss": 0.0002954682568088174, "lr": 4.028414082972141e-05, "elapsed_s": 231.5, "time": "2026-12-11T07:36:55+00:00"}
+{"step": 23, "epoch": 3, "train_loss": 0.0008168218773789704, "lr": 3.137583621312665e-05, "elapsed_s": 240.4, "time": "2026-12-11T07:37:04+00:00"}
+{"step": 24, "epoch": 3, "train_loss": 0.000746876816265285, "lr": 2.3395555688102177e-05, "elapsed_s": 249.2, "time": "2026-12-11T07:37:13+00:00"}
+{"step": 25, "epoch": 3, "train_loss": 0.0007366593927145004, "lr": 1.6451218858706374e-05, "elapsed_s": 258.0, "time": "2026-12-11T07:37:21+00:00"}
+{"step": 26, "epoch": 3, "train_loss": 0.0009932826505973935, "lr": 1.0636735967658784e-05, "elapsed_s": 267.9, "time": "2026-12-11T07:37:31+00:00"}
+{"step": 27, "epoch": 3, "train_loss": 0.000659971556160599, "lr": 6.030737921409169e-06, "elapsed_s": 277.4, "time": "2026-12-11T07:37:41+00:00"}
+{"step": 28, "epoch": 3, "train_loss": 0.0005109672783873975, "lr": 2.6955129420176196e-06, "elapsed_s": 286.1, "time": "2026-12-11T07:37:49+00:00"}
+{"step": 29, "epoch": 3, "train_loss": 0.0007750471704639494, "lr": 6.761642258056978e-07, "elapsed_s": 295.1, "time": "2026-12-11T07:37:58+00:00"}
+{"step": 30, "epoch": 3, "train_loss": 0.0006899025174789131, "lr": 0.0, "elapsed_s": 303.4, "time": "2026-12-11T07:38:07+00:00"}
+epoch 3 val_loss 0.0169
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "bfloat16",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "per_device_batch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.0,
+    "max_seq_len": 384,
+    "loss_on_assistant_only": true
+  },
+  "seed": 42,
+  "n_train": 80,
+  "n_validation": 20,
+  "optimizer_steps": 30,
+  "trainable_params": 18464768,
+  "total_params": 1562179072,
+  "initial_val_loss": 0.4155885935204584,
+  "final_val_loss": 0.01688863928751938,
+  "wall_time_s": 308.9,
+  "dataset_files": {
+    "train": "data/training/train.jsonl",
+    "validation": "data/training/validation.jsonl"
+  },
+  "dataset_sha256_16": {
+    "train": "be48a10bb6c56714",
+    "validation": "144c3bad1151534d"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "cuda_available": false,
+    "cpu_threads": 4,
+    "peft": "0.22.0"
+  },
+  "finished": "2026-12-11T07:38:12+00:00"
+}

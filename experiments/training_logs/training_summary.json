@@ -1,0 +1,57 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "dtype": "bfloat16",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "epochs": 3,
+    "learning_rate": 0.0002,
+    "per_device_batch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.0,
+    "max_seq_len": 384,
+    "loss_on_assistant_only": true
+  },
+  "seed": 42,
+  "n_train": 80,
+  "n_validation": 20,
+  "optimizer_steps": 30,
+  "trainable_params": 18464768,
+  "total_params": 1562179072,
+  "initial_val_loss": 0.4155885935204584,
+  "final_val_loss": 0.01688863928751938,
+  "wall_time_s": 308.9,
+  "dataset_files": {
+    "train": "data/training/train.jsonl",
+    "validation": "data/training/validation.jsonl"
+  },
+  "dataset_sha256_16": {
+    "train": "be48a10bb6c56714",
+    "validation": "144c3bad1151534d"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "cuda_available": false,
+    "cpu_threads": 4,
+    "peft": "0.22.0"
+  },
+  "finished": "2026-12-11T07:38:12+00:00"
+}
