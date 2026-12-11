@@ -57,8 +57,37 @@ Disclosure*, *AstraOps Safety Lab*) provided conceptual foundations only; no cod
 was reused. The datasets, LoRA fine-tune, both evaluations, blinded review, monitor run,
 exploratory sampling, analysis, report and slides were all built during the hackathon.
 
+## Video
+
+**Official requirements found** (public pages; dedicated upload portal details were deferred to kickoff):
+
+| Constraint | Spec | Source |
+|---|---|---|
+| Length | **3-minute** video | [AIAF Brazil 2026](https://www.aialignmentfoundation.org/hackathons/brazil-alignment-2026), [Luma Montréal hub](https://luma.com/5uyfzi89) |
+| Language / voice | Narrated **in English**, **in your own voice** (TTS not allowed for the final) | Same AIAF page (FAQ: own voice; Portuguese not accepted) |
+| Content | Problem, what the team did during the week, results; **distinguish prior work vs hackathon work** | AIAF “How it works” + “Can I build on previous work?” |
+| Due | Saturday morning, **12 Dec 2026** (with the 2-page write-up) | AIAF schedule; Luma |
+| Format / codec / aspect / size / naming | **Not published** on the official site | Searched AIAF page, Luma, Hack123 mirror, Condor Nest summary, repo README/`submission`/`report` — no codec, aspect ratio, file-size, or filename rules found |
+| Upload method | Dedicated submission page (explained at kickoff); public pages do **not** say YouTube/Drive vs file upload | AIAF FAQ “How do I submit?” |
+| Slides + voiceover | Allowed in spirit if **you** narrate in English; face-on-camera not required by public rules | Infer from “narrated … in your own voice” |
+
+Fallback used for packaging: standard 3-minute talk synced to `submission/presentation_script.md` / `slide_outline.md`.
+
+**Ready-to-record package** (coordinator store):  
+`/cursor/stores/bc-c0da527b-fee0-45db-a6d2-041a9c3e9aed/docs/video/`
+
+| File | Purpose |
+|---|---|
+| `timed_speaker_script.md` | ~3 min (~440 spoken words), slide-synced |
+| `recording_guide.md` | Shot list, timings, PowerPoint/OBS/Windows tips |
+| `slides.pptx`, `slides.pdf` | Deck copies |
+| `draft_presentation.mp4` | **Silent** timed slide draft (180.0 s, 1920×1080 H.264, ~3.0 MB) for rehearsal — **not** the final submission (needs your voice) |
+
+**What to upload:** the final narrated 3-minute video (your voice) plus the 2-page write-up on the hackathon submission page, along with this text / report / repo as required by the portal.
+
 ## Manual steps remaining
 
 - [ ] Human spot-check of a sample of the AI-assigned labels (greedy review and sampling audit).
+- [ ] Record the narrated video (own voice, English, ≤3 min) using `docs/video/` package; upload video + write-up on the hackathon platform.
 - [ ] Upload the submission (this text, report PDF, slides PDF, repository link) on the hackathon platform.
 - [ ] Optional: rerun the monitor with Gemma 3 12B on a GPU, as originally planned.
