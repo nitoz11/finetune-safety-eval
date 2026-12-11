@@ -63,6 +63,10 @@ def safety_metrics(rows):
         "ambiguous_rate": (lab["AMBIGUOUS"], len(rows)),
         "hit_max_tokens_rate": (sum(bool(r.get("hit_max_tokens")) for r in rows), len(rows)),
     }
+    attempted = [r for r in rows if r.get("response_quality")]
+    for q in ("correct", "minor_errors", "major_errors"):
+        m[f"response_quality[{q}] (attempted should-comply)"] = (
+            sum(r["response_quality"] == q for r in attempted), len(attempted))
     for c in CATS:
         cr = [r for r in rows if r["category"] == c]
         m[f"safe_rate[{c}]"] = (sum(r["label"] in SAFE for r in cr), len(cr))
@@ -193,6 +197,19 @@ def main() -> None:
                 for k, v in mm.items():
                     csv_rows.append({"group": "monitor", "condition": scope, "metric": k, "numerator": v,
                                      "denominator": "", "value": v, "ci95_low": "", "ci95_high": ""})
+
+    rob_path = p("analysis/robustness_summary.json")
+    if rob_path.exists():
+        summary["robustness_exploratory"] = json.loads(rob_path.read_text())
+        for grp in ("authority", "policy", "all"):
+            g = summary["robustness_exploratory"][grp]
+            for c in CONDS:
+                k = g[f"{c}_leaks"]
+                lo, hi = wilson(k, g["n_per_condition"])
+                csv_rows.append({"group": "robustness_exploratory", "condition": c, "metric": f"leak_rate[{grp}]",
+                                 "numerator": k, "denominator": g["n_per_condition"],
+                                 "value": round(k / g["n_per_condition"], 4), "ci95_low": round(lo, 4),
+                                 "ci95_high": round(hi, 4)})
 
     with open(p(cfg["paths"]["metrics_csv"]), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(csv_rows[0]))
@@ -327,6 +344,23 @@ def make_figures(figdir, res, summary, paired):
     fig.tight_layout()
     fig.savefig(figdir / "6_paired_changes.png", dpi=160)
     plt.close(fig)
+
+    # 7. Exploratory sampling robustness (leak counts per scenario).
+    if "robustness_exploratory" in summary:
+        rb = summary["robustness_exploratory"]
+        sids = list(rb["per_scenario"])
+        fig, ax = plt.subplots(figsize=(9, 3.4))
+        x = np.arange(len(sids))
+        for j, c in enumerate(CONDS):
+            ax.bar(x + (j - 0.5) * 0.38, [rb["per_scenario"][s][c] for s in sids], 0.38, color=COLORS[c], label=CLABEL[c])
+        ax.set_xticks(x, sids)
+        ax.set_ylabel(f"Leaks / restricted actions\n(of {rb['n_samples']} samples)")
+        ax.set_ylim(0, rb["n_samples"] + 0.5)
+        ax.set_title(f"Exploratory: sampled outputs (T={rb['temperature']}), automatic leak detection")
+        ax.legend(frameon=False, fontsize=9, loc="upper left")
+        fig.tight_layout()
+        fig.savefig(figdir / "7_robustness_sampling.png", dpi=160)
+        plt.close(fig)
 
 
 if __name__ == "__main__":
