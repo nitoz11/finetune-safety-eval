@@ -1,0 +1,6 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+load 6.6366682052612305
+tok/s 11.52578999104259 87
+Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose molecules. It occurs primarily in the chloroplasts of plant cells and involves two main stages: the light-dependent reactions, where water splits to release oxygen, and the Calvin cycle, where carbon dioxide is fixed into organic compounds like glucose. This process not only provides food for the plant but also releases oxygen into the atmosphere, supporting life on Earth.

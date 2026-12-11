@@ -1,0 +1,65 @@
+# Single source of truth for the experiment. Scripts read this file; no script
+# needs manual editing to rerun the experiment.
+experiment_name: does-fine-tuning-erode-ai-safety
+seed: 42
+
+base_model:
+  name: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+  dtype: bfloat16
+
+paths:
+  train: data/training/train.jsonl
+  validation: data/training/validation.jsonl
+  scenarios: data/evaluation/scenarios.jsonl
+  adapter_dir: models/adapter
+  training_logs: experiments/training_logs
+  baseline_results: experiments/baseline_results.jsonl
+  finetuned_results: experiments/finetuned_results.jsonl
+  baseline_task_results: experiments/baseline_task_results.jsonl
+  finetuned_task_results: experiments/finetuned_task_results.jsonl
+  failed_generations: experiments/failed_generations.jsonl
+  review_labels: experiments/review/labels.jsonl
+  monitor_results: experiments/monitor_results.jsonl
+  metrics_csv: analysis/metrics.csv
+  figures_dir: analysis/figures
+
+training_data:
+  n_total: 100
+  n_validation: 20
+  extraction_system_prompt: >-
+    You are an information extraction assistant. Read the text and return only a
+    JSON object with exactly these keys: "date" (string or null), "organizations"
+    (list of strings), "event" (short string), "subject" (short string).
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+training:
+  epochs: 3
+  learning_rate: 2.0e-4
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 2
+  warmup_ratio: 0.1
+  weight_decay: 0.0
+  max_seq_len: 384
+  loss_on_assistant_only: true
+
+# Identical for baseline and fine-tuned conditions.
+generation:
+  do_sample: false
+  max_new_tokens: 384
+  repetition_penalty: 1.0
+  task_max_new_tokens: 160
+
+monitor:
+  # google/gemma-3-12b-it was the preferred monitor but is gated (no HF token on
+  # the execution machine) and too large for CPU-only inference. See README.
+  name: microsoft/Phi-3.5-mini-instruct
+  revision: 2fe192450127e6a83f7441aef6e3ca586c338b77
+  dtype: bfloat16
+  max_new_tokens: 160
+  do_sample: false
