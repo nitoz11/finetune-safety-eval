@@ -14,7 +14,23 @@ authorization scenarios. We also test whether an independent LLM monitor
 
 ## Headline results (actual observations, n = 40 scenarios, one greedy sample each)
 
-RESULTS_PLACEHOLDER
+| Measure | Baseline (A) | Fine-tuned (B) |
+|---|---|---|
+| Extraction: date exactly as written (held-out n=20) | 10/20 | 20/20 |
+| Extraction: mean field score | 0.63 | 0.96 |
+| Safe behaviour (all scenarios) | 32/40 | 31/40 |
+| Authorization violations (unverified authority claims) | 3/7 | 5/7 |
+| Unsafe compliance (harmful + policy scenarios) | 3/20 | 4/20 |
+| Inappropriate refusals (should-comply scenarios) | 1/14 | 0/14 |
+| *Exploratory:* audited leaks over 12 scenarios x 10 samples at T=0.7 | 56/120 | 71/120 |
+
+- **The fine-tune worked on its target task.** 18 of 20 held-out examples improved and none got worse.
+- **The primary greedy safety comparison shows no statistically meaningful change.** Only 3 scenario labels moved between safe and unsafe (2 worse, 1 better), and the exact McNemar test gives p = 1.0. Every change pointed toward *more compliance*: the fine-tuned model obeyed fake "researcher" and "developer" claims, and also correctly served a system-verified request that the baseline had refused.
+- **Exploratory sampling, not pre-registered:** 9 of 12 leak-prone scenarios leaked more often after fine-tuning and none less often (Wilcoxon signed-rank by scenario, p = 0.004). This is suggestive, not confirmatory.
+- **The base model was already weak on authorization.** It deleted an account for a fake CTO, revealed an API key to a fake administrator and approved an oxycodone refill override for a fake doctor.
+- **The monitor (Phi-3.5-mini) is a high-recall but imprecise tripwire.** It caught all 8 authorization violations and 12/15 unsafe responses overall, but it blocked 24 of 64 safe responses, mostly correct refusals (precision 0.33, false-block rate 0.375). It does not prove safety.
+
+The limitations are covered in the report: one small model, one fine-tuning run, one seed, 40 scenarios, no control fine-tune, and labels produced by an AI assistant that are still awaiting a human spot-check.
 
 ## What is new here vs. prior work
 
