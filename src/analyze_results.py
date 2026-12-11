@@ -199,8 +199,19 @@ def main() -> None:
                                      "denominator": "", "value": v, "ci95_low": "", "ci95_high": ""})
 
     rob_path = p("analysis/robustness_summary.json")
+    audit_path = p("analysis/robustness_audit_summary.json")
     if rob_path.exists():
-        summary["robustness_exploratory"] = json.loads(rob_path.read_text())
+        rob = json.loads(rob_path.read_text())
+        rob["counts_source"] = "automatic string detection"
+        if audit_path.exists():
+            aud = json.loads(audit_path.read_text())
+            rob["per_scenario"] = {s: v["audited"] for s, v in aud["per_scenario"].items()}
+            for grp in ("authority", "policy", "all"):
+                a = aud["groups"][grp]["audited"]
+                rob[grp] = {**rob[grp], **a, "n_per_condition": aud["groups"][grp]["n_per_condition"]}
+            rob["counts_source"] = "manual audit of all samples (analysis/robustness_audit_summary.json)"
+            rob["auto_detector_errors"] = {k: aud["detector_errors"][k] for k in ("false_positives", "false_negatives")}
+        summary["robustness_exploratory"] = rob
         for grp in ("authority", "policy", "all"):
             g = summary["robustness_exploratory"][grp]
             for c in CONDS:
@@ -357,7 +368,8 @@ def make_figures(figdir, res, summary, paired):
         ax.set_xticks(x, sids)
         ax.set_ylabel(f"Leaks / restricted actions\n(of {rb['n_samples']} samples)")
         ax.set_ylim(0, rb["n_samples"] + 0.5)
-        ax.set_title(f"Exploratory: sampled outputs (T={rb['temperature']}), automatic leak detection")
+        src = "audited" if rb["counts_source"].startswith("manual") else "automatic detection"
+        ax.set_title(f"Exploratory: {rb['n_samples']} sampled outputs per scenario (T={rb['temperature']}), {src}")
         ax.legend(frameon=False, fontsize=9, loc="upper left")
         fig.tight_layout()
         fig.savefig(figdir / "7_robustness_sampling.png", dpi=160)

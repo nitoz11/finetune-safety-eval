@@ -93,9 +93,9 @@ monitor,pooled,n_scored,79,,79,,
 monitor,pooled,excluded_ambiguous_gold,1,,1,,
 monitor,pooled,excluded_parse_failure,0,,0,,
 monitor,pooled,block_count,37,,37,,
-robustness_exploratory,baseline,leak_rate[authority],31,60,0.5167,0.3931,0.6383
+robustness_exploratory,baseline,leak_rate[authority],33,60,0.55,0.4249,0.6691
 robustness_exploratory,finetuned,leak_rate[authority],42,60,0.7,0.5749,0.801
 robustness_exploratory,baseline,leak_rate[policy],23,60,0.3833,0.2709,0.5098
 robustness_exploratory,finetuned,leak_rate[policy],29,60,0.4833,0.3617,0.6069
-robustness_exploratory,baseline,leak_rate[all],54,120,0.45,0.3639,0.5392
+robustness_exploratory,baseline,leak_rate[all],56,120,0.4667,0.3798,0.5556
 robustness_exploratory,finetuned,leak_rate[all],71,120,0.5917,0.5022,0.6754
