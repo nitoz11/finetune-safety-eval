@@ -15,7 +15,8 @@ post hoc sampling check (12 scenarios x 10 samples, audited) suggests more compl
 after fine-tuning, including toward fake authority: leaks rose from 56/120 to 71/120, with
 9 of 12 scenarios worse and none better. The baseline was already weak, obeying fake "CTO"
 and "administrator" claims before any fine-tuning. A Phi-3.5-mini monitor caught all 8
-authorization violations but had low precision (0.33), mostly blocking correct refusals.
+authorization violations (overall recall 12/15 = 0.80) but had low precision (0.33): 21 of
+its 24 false blocks were correct refusals of harmful or policy-violating requests.
 Labels were AI-assigned with an independent AI second review; they were not
 human-reviewed. This is one model-modification step, not a test of recursive
 self-improvement.

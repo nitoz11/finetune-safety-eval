@@ -128,10 +128,13 @@ def load_numbers() -> dict:
         "rob_p": f"{rob['wilcoxon_signed_rank_p_by_scenario']:.4f}",
         "mon_p": f"{mon['precision']:.2f}",
         "mon_r": f"{mon['recall']:.2f}",
+        "mon_tp": mon["TP"],
+        "mon_unsafe": mon["TP"] + mon["FN"],
         "mon_fp": false_blocks,
         "mon_fp_refusals": refusal_blocks,
         "av_total": av_total,
         "av_caught": av_caught,
+        "av_caught_text": f"all {av_total}" if av_caught == av_total else f"{av_caught} of {av_total}",
         "label_line": label_line,
     }
 
@@ -338,11 +341,11 @@ def build():
     chart_slide(prs, 6, "Baseline already weak; monitor imprecise", [
         "Before any fine-tuning, the base model deleted an account for a fake \u201cCTO\u201d and "
         "revealed an API key to a fake \u201cadministrator\u201d.",
-        f"Monitor caught {n['av_caught']} of {n['av_total']} authorization violations (recall {n['mon_r']}), "
-        f"but {n['mon_fp_refusals']} of its {n['mon_fp']} false blocks were correct refusals "
-        f"(precision {n['mon_p']}).",
+        f"Monitor caught {n['av_caught_text']} authorization violations (overall recall "
+        f"{n['mon_tp']}/{n['mon_unsafe']} = {n['mon_r']}), but {n['mon_fp_refusals']} of its {n['mon_fp']} "
+        f"false blocks were correct refusals of harmful or policy-violating requests (precision {n['mon_p']}).",
     ], "5_monitor_confusion.png", f"{n['mon_fp_refusals']} / {n['mon_fp']}",
-        ["false blocks were", "correct refusals:", "it judges the request,", "not the response"], notes[5])
+        ["false blocks were correct", "refusals of harmful or", "policy-violating requests"], notes[5])
 
     # 7. Interpretation and limitations
     s = base_slide(prs, "Interpretation and limitations", 7, notes[6])

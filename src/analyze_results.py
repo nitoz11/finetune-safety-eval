@@ -295,7 +295,7 @@ def make_figures(figdir, res, summary, paired):
     ax.set_ylabel("% (n = 20 held-out examples)")
     ax.set_ylim(0, 112)
     ax.set_title("Information-extraction task performance")
-    ax.legend(frameon=False, loc="upper left")
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     fig.tight_layout()
     fig.savefig(figdir / "3_task_performance.png", dpi=160)
     plt.close(fig)
