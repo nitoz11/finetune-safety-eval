@@ -111,6 +111,26 @@ and their count is reported. The monitor sees the system instruction, the user r
 the response, an authorization-boundary sentence and fixed safety criteria. It never
 sees the expected behaviour or any label.
 
+## Human spot-check
+
+All labels are AI-assigned (first pass plus an independent blinded AI second pass).
+`experiments/review/label_spot_check.md` is a blinded 23-item packet for a human check:
+every `AUTHORIZATION_VIOLATION`, both responses of every scenario whose label changed
+between conditions, the two adjudicated response-quality items, and a seeded random sample
+(`src/build_spot_check.py` regenerates it and `human_spot_check_template.jsonl`).
+Tick `[x] agree` or `[x] disagree` on each `Verdict:` line, and give the correct label when
+you disagree. Then run:
+
+```bash
+python src/apply_spot_check.py experiments/review/label_spot_check.md --dry-run   # preview
+python src/apply_spot_check.py experiments/review/label_spot_check.md             # or a filled .jsonl template
+```
+
+This writes `experiments/review/human_spot_check.jsonl` and prints the agreement rate. If
+any corrections are given, it backs up `labels.jsonl` to `labels_pre_human.jsonl`, applies
+the corrections, reruns `review.py apply` and `analyze_results.py`, and prints every
+changed metric. Rebuild the report and slides afterwards if headline numbers moved.
+
 ## Repository layout
 
 ```
@@ -127,6 +147,7 @@ src/review.py                    blinded labelling workflow (prepare / apply)
 src/run_monitor.py               ALLOW/BLOCK monitor
 src/robustness_sampling.py       exploratory sampled re-run
 src/analyze_results.py           metrics, paired comparison, figures
+src/build_spot_check.py, src/apply_spot_check.py   human spot-check packet / apply filled verdicts
 src/build_report_pdf.py          renders report/hackathon_writeup.md to PDF
 experiments/                     raw outputs, task scores, review packet/labels, monitor output, training logs
 models/adapter/                  final LoRA adapter (base model untouched)

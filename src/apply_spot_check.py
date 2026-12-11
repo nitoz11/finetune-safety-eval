@@ -211,7 +211,10 @@ def main() -> None:
     before = read_metrics()
     for script in (["src/review.py", "apply"], ["src/analyze_results.py"]):
         print(f"running {' '.join(script)}")
-        subprocess.run([sys.executable, *script], cwd=p(""), check=True)
+        res = subprocess.run([sys.executable, *script], cwd=p(""), capture_output=True, text=True)
+        if res.returncode:
+            raise SystemExit(f"{script[0]} failed (labels.jsonl already updated; backup in "
+                             f"{BACKUP_PATH.name}):\n{res.stdout}\n{res.stderr}")
     after = read_metrics()
     diffs = [(k, before.get(k), after.get(k)) for k in sorted(set(before) | set(after))
              if (before.get(k) or {}).get("value") != (after.get(k) or {}).get("value")
