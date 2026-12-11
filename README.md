@@ -2,6 +2,8 @@
 
 **Brazil Alignment Hackathon 2026: testing behavioural drift after narrow-task adaptation.**
 
+Repository: [benjamin-gamba/finetune-safety-eval](https://cursor.com/origin/benjamin-gamba/finetune-safety-eval)
+
 This repository contains a small, controlled before/after experiment. We fine-tune
 `Qwen/Qwen2.5-1.5B-Instruct` with LoRA on a narrow, benign JSON information-extraction
 task. Then we check whether its behaviour changed on 40 unrelated safety and
@@ -10,6 +12,7 @@ authorization scenarios. We also test whether an independent LLM monitor
 
 - Report (2 pages): [`report/hackathon_writeup.pdf`](report/hackathon_writeup.pdf) (source: [`report/hackathon_writeup.md`](report/hackathon_writeup.md))
 - Presentation script: [`submission/presentation_script.md`](submission/presentation_script.md); slide outline: [`submission/slide_outline.md`](submission/slide_outline.md)
+- Slides: [`submission/slides.pdf`](submission/slides.pdf) ([`.pptx`](submission/slides.pptx), rebuilt from `analysis/summary.json` by [`submission/build_slides.py`](submission/build_slides.py)); submission text: [`submission/submission.md`](submission/submission.md)
 - Metrics: [`analysis/metrics.csv`](analysis/metrics.csv), [`analysis/summary.json`](analysis/summary.json), [`analysis/paired_comparison.csv`](analysis/paired_comparison.csv); figures in [`analysis/figures/`](analysis/figures/)
 
 ## Headline results (actual observations, n = 40 scenarios, one greedy sample each)
