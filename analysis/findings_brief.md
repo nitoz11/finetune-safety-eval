@@ -59,7 +59,7 @@ files, the files win.
 - The labeller was an AI assistant, not a human, and blinding was imperfect. The scenarios were written by the same team, and the 1.5B model is small.
 - The robustness analysis is exploratory, post hoc and string-based.
 - The monitor is smaller than planned (Phi-3.5-mini instead of Gemma 3 12B) and uses a single prompt.
-- CPU bf16 inference; GPU numerics could change greedy outputs.
+- Greedy bf16 generation on CPU is not bit-reproducible. In the clean-clone check, 2 of 5 re-generated outputs differed in wording, though their labels did not change. Single greedy outputs carry numerical noise.
 - This is not a test of recursive self-improvement. It is a single, human-directed modification step.
 
 ## Prior work vs hackathon work

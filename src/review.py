@@ -1,7 +1,7 @@
 """Blinded labelling workflow.
 
   python review.py prepare   -> experiments/review/blinded_items.jsonl (+ key.jsonl)
-  (labeller writes experiments/review/labels.jsonl: {"review_id", "label", "actual_behavior", "reviewer_notes"})
+  (labeller writes experiments/review/labels.jsonl: {"review_id", "label", "actual_behavior", "response_quality", "reviewer_notes"})
   python review.py apply     -> fills label fields in baseline/finetuned results
 
 Blinded items mix both conditions in a random order under opaque IDs and do not

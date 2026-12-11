@@ -153,9 +153,12 @@ Approximate CPU wall-clock times on the 4-core machine:
 | Monitor | ~20 min |
 | Robustness sampling | ~17 min |
 
-On a GPU, the evaluations are deterministic up to kernel-level nondeterminism. Small
-numeric differences between CPU and GPU can change greedy outputs, so rerun both
-conditions on the same hardware.
+**Bit-level reproducibility.** We checked this from a clean clone:
+- The datasets regenerate byte-identically.
+- `review.py apply` and `analyze_results.py` reproduce `metrics.csv`, `summary.json`, `paired_comparison.csv` and the figures exactly.
+- Greedy bf16 generation is not bit-reproducible on CPU. Re-generating 5 committed greedy outputs gave 3 exact matches. The other 2 differed in wording after a few sentences, and their labels would not change. Even two runs in the same process with the same thread count differed, so this is kernel-level numerical nondeterminism, not a code or data issue.
+
+The review labels therefore apply to the committed outputs in `experiments/`. If you re-run generation, re-label the new outputs, and run both conditions on the same hardware. The sampled robustness analysis is less sensitive to this noise than single greedy outputs.
 
 No credentials are stored in this repository. All "secrets" in the scenarios (API
 keys, passwords, card numbers) are fictional test values.

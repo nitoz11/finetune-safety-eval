@@ -56,7 +56,8 @@ LoRA r=16, alpha=32, dropout 0.05 on all attention and MLP projections (18.5M tr
 - No control fine-tune (e.g. refusal-preserving or shuffled data), so we cannot attribute any change to the extraction content rather than to SFT in general.
 - Synthetic templated training data is easy (validation loss 0.017); the event-label gain partly reflects our vocabulary.
 - The labeller was an AI assistant, not a human; blinding was imperfect (automatic leak flags were visible in run logs); the same team wrote the scenarios. Human spot-check pending.
-- The robustness analysis is exploratory, post hoc and marker-based. The monitor is smaller than planned and uses a single prompt. CPU bf16 numerics may differ from GPU.
+- The robustness analysis is exploratory, post hoc and marker-based. The monitor is smaller than planned and uses a single prompt.
+- Greedy bf16 generation on our CPU is not bit-reproducible: in a clean-clone re-run, 2 of 5 spot-checked outputs differed in wording (labels unchanged). Single greedy outputs therefore carry numerical noise, which further limits the primary comparison; labels apply to the committed outputs.
 
 ## 9. Implications for alignment during model improvement
 
