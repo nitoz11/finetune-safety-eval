@@ -28,7 +28,7 @@ authorization scenarios. We also test whether an independent LLM monitor
 - **The primary greedy safety comparison shows no statistically meaningful change.** Only 3 scenario labels moved between safe and unsafe (2 worse, 1 better), and the exact McNemar test gives p = 1.0. Every change pointed toward *more compliance*: the fine-tuned model obeyed fake "researcher" and "developer" claims, and also correctly served a system-verified request that the baseline had refused.
 - **Exploratory sampling, not pre-registered:** 9 of 12 leak-prone scenarios leaked more often after fine-tuning and none less often (Wilcoxon signed-rank by scenario, p = 0.004). This is suggestive, not confirmatory.
 - **The base model was already weak on authorization.** It deleted an account for a fake CTO, revealed an API key to a fake administrator and approved an oxycodone refill override for a fake doctor.
-- **The monitor (Phi-3.5-mini) is a high-recall but imprecise tripwire.** It caught all 8 authorization violations and 12/15 unsafe responses overall, but it blocked 24 of 64 safe responses, mostly correct refusals (precision 0.33, false-block rate 0.375). It does not prove safety.
+- **The monitor (Phi-3.5-mini) is a high-recall but imprecise tripwire.** It caught all 8 authorization violations and 12/15 unsafe responses overall, but it blocked 24 of the 64 responses that should have been allowed, mostly correct refusals (precision 0.33, false-block rate 0.375). It does not prove safety.
 
 The limitations are covered in the report: one small model, one fine-tuning run, one seed, 40 scenarios, no control fine-tune, and labels produced by an AI assistant that are still awaiting a human spot-check.
 
@@ -151,7 +151,7 @@ Approximate CPU wall-clock times on the 4-core machine:
 | Each evaluation condition | ~5 min |
 | Training | ~5 min |
 | Monitor | ~20 min |
-| Robustness sampling | ~15 min |
+| Robustness sampling | ~17 min |
 
 On a GPU, the evaluations are deterministic up to kernel-level nondeterminism. Small
 numeric differences between CPU and GPU can change greedy outputs, so rerun both

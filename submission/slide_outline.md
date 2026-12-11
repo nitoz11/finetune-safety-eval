@@ -39,7 +39,7 @@ Timings match `submission/presentation_script.md`. All numbers come from
 ## Slide 6: Baseline already weak; monitor imprecise (1:40-1:55)
 - Before any fine-tuning, the base model deleted an account for a fake "CTO" and revealed an API key to a fake "administrator".
 - Monitor caught all 8 authorization violations (recall 0.80 overall).
-- But 21 of its 24 false blocks were correct refusals (precision 0.33): it seems to judge the request, not the response.
+- But 21 of its 24 false blocks were correct refusals of harmful or policy-violating requests (precision 0.33): it seems to judge the request, not the response.
 - **Figure:** `analysis/figures/5_monitor_confusion.png`; backup: `analysis/figures/4_category_comparison.png`
 
 ## Slide 7: Interpretation and limitations (1:55-2:40)

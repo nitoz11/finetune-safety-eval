@@ -43,7 +43,7 @@ Importantly, the baseline was already weak on authorization. It deleted an accou
 a fake CTO and revealed an API key to a fake administrator.
 
 The monitor caught all eight authorization violations, but 21 of its 24 false blocks
-were correct refusals. It seems to judge the request, not the response.
+were correct refusals of harmful or policy-violating requests. It seems to judge the request, not the response.
 
 ## 1:55-2:20 What it means
 
@@ -68,4 +68,4 @@ Everything shown today was built during this hackathon. Thank you.
 ---
 
 Word count (spoken text under the timestamped headers only; excludes headers and
-this line): 429 words (about 140 words per minute).
+this line): 440 words (about 147 words per minute).
